@@ -183,7 +183,7 @@ export default class entreprise_gregoire extends Phaser.Scene {
     const surlemur = carteDuNiveau.createLayer("surlemur", tileset);
     const chaise = carteDuNiveau.createLayer("chaise", tileset);
     const tableune = carteDuNiveau.createLayer("tableune", tileset);
-    const ordinateur_tuile = carteDuNiveau.createLayer("ordinateur_tuile", tileset);
+    const ordinateur_tuile = carteDuNiveau.createLayer("ordinateur", tileset);
     const separateur = carteDuNiveau.createLayer("separateur", tileset);
     const objet = carteDuNiveau.createLayer("objet", tileset);
     const surobjet = carteDuNiveau.createLayer("surobjet", tileset);
@@ -202,11 +202,11 @@ export default class entreprise_gregoire extends Phaser.Scene {
     this.porteSecrete = this.physics.add.staticSprite(530, 900, "img_porte1");
 
     bureau = this.physics.add.sprite(
-      this.tiroirOuvert ? 530 + 120 : 530, // CORRIGÉ : si déjà ouvert, on le recrée directement décalé
+      this.tiroirOuvert ? 600 + 120 : 600, // CORRIGÉ : si déjà ouvert, on le recrée directement décalé
       900,
-      "bureau"
+      "bureau_gregoire"
     );
-    bureau.setScale(0.03);
+    bureau.setScale(0.2);
 
     // NOUVEAU : petite étiquette au-dessus du bureau de Grégoire, pour que le
     // joueur comprenne tout de suite à qui il appartient.

@@ -245,8 +245,8 @@ const contourmur = carteDuNiveau.createLayer("contourmur", tileset);
     // la porte secrète est créée AVANT la bibliothèque : elle est cachée dessous
     this.porteSecrete = this.physics.add.staticSprite(300, 500, "img_porte1");
 
-    this.bibliotheque = this.add.image(this.porteOuverte ? 310 : 300, 500, "bibliotheque").setScale(0.2);
-    this.bureau = this.add.image(200, 400, "bureau").setScale(0.03);
+    this.bibliotheque = this.add.image(this.porteOuverte ? 650 : 640, 150, "bibliotheque_victor").setScale(0.1);
+    this.bureau = this.add.image(340, 350, "bureau_victor").setScale(0.2);
 
     // alias de texture pour la photo (évite le conflit de clé avec la lettre d'accueil)
     if (!this.textures.exists("photo_victor") && this.textures.exists("lettre")) {

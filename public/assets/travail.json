@@ -252,11 +252,11 @@
         {
          "columns":48,
          "firstgid":1,
-         "image":"..\/..\/..\/..\/..\/..\/..\/..\/Downloads\/wetransfer_deuxieme-essaie_2026-10-08_1111\/Dossier a\u0300 envoyer de\u0301veloppeur 4\/travail\/sprite_travail.png",
+         "image":"..\/..\/..\/..\/..\/..\/..\/..\/Downloads\/wetransfer_deuxieme-essaie_2026-10-08_1111\/Dossier a\u0300 envoyer de\u0301veloppeur 4\/travail\/tileset_bureau.png",
          "imageheight":416,
          "imagewidth":1536,
          "margin":0,
-         "name":"sprite_travail",
+         "name":"tileset_bureau",
          "spacing":0,
          "tilecount":624,
          "tileheight":32,

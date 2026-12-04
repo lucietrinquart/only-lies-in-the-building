@@ -1,10 +1,9 @@
 import * as Phaser from "phaser";
-import { InventaireUI } from "./inventaire.js";
 import { CarteUI } from "./carte.js";
 import { TachesUI, ajouterTache, terminerTache, estTacheTerminee } from "./taches.js";
 import { DialogueUI } from "./dialogue.js";
 import { ReglagesUI } from "./reglage.js";
-
+import { InventaireUI, ObjetRamassable } from "./inventaire.js";
 
 var player;
 var cursors;
@@ -156,6 +155,14 @@ export default class hall extends Phaser.Scene {
      *  CREATION DES OBJETS *
      ****************************/
     player = this.physics.add.sprite(420, 650, "img_perso");
+
+    this.ticket = this.registry.get("quete_ticket_active")
+  ? new ObjetRamassable(this, 300, 550, "ticket", "Ticket", "Ticket du film « Labyrinthe 8 », séance de lundi 13h.", {
+      taille: 28, perimetre: 60, message: "Ticket récupéré", idTache: "chercher_ticket",
+      cleDejaRamasse: "ticket_ramasse",
+      onRamasse: () => this.registry.set("ticket_ramasse", true),
+    })
+  : null;
        
 
     // NOUVEAU : Jessica = spritesheet "jessica", frame 12 (image fixe).
@@ -229,6 +236,7 @@ export default class hall extends Phaser.Scene {
         this.avancerMonologue();
         return;
       }
+      if (this.ticket && this.ticket.tenterRamassage(player)) return;
 
       const distanceJessica = Phaser.Math.Distance.Between(player.x, player.y, this.secretaire.x, this.secretaire.y);
 
@@ -336,6 +344,8 @@ export default class hall extends Phaser.Scene {
       player.anims.play("turn");
       return;
     }
+
+    if (this.ticket) this.ticket.update(player);
 
     // NOUVEAU : indice "E" de l'escalier, visible seulement à proximité
     const distEscalierMaj = Phaser.Math.Distance.Between(player.x, player.y, this.porteEscalier.x, this.porteEscalier.y);

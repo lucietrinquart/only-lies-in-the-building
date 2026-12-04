@@ -1,9 +1,9 @@
 import * as Phaser from "phaser";
-import { InventaireUI } from "./inventaire.js";
 import { CarteUI } from "./carte.js";
 import { TachesUI, ajouterTache, terminerTache, estTacheTerminee } from "./taches.js";
 import { DialogueUI } from "./dialogue.js";
 import { ReglagesUI } from "./reglage.js";
+import { InventaireUI, possedeObjet, retirerObjet } from "./inventaire.js";
 
 
 var player;
@@ -76,7 +76,17 @@ var monologueApresMartin = [
   { texte: "Violette : Si, dans le dossier, les policiers ont récupéré les vidéos de surveillance de l'immeuble, elles sont sur mon ordinateur.", moi: "moi_heureuse", perso: false },
   { texte: "Violette : Il faut que je rentre chez moi pour les regarder.", moi: "moi_heureuse", perso: false },
 ];
-
+var jessyDebut = [
+  { texte: "Jessy : Oh non... je ne retrouve plus mon ticket pour « Labyrinthe 8 » !" },
+  { texte: "Jessy : Je crois l'avoir fait tomber dans l'entreprise, mais je ne sais pas où. Si tu le vois..." },
+];
+var jessyCherche = [{ texte: "Jessy : Tu as retrouvé mon ticket ? Je pense l'avoir perdu dans l'entreprise." }];
+var jessyInventaire = [{ texte: "Jessy : Vérifie dans ton inventaire, je crois que tu l'as !" }];
+var jessyMerci = [
+  { texte: "Jessy : Merci ! C'était la seule séance disponible ce lundi à 13h, après il n'y en aura plus jamais." },
+  { texte: "Jessy : Je suis tellement contente que tu l'aies retrouvé, merci !" },
+];
+var jessyFin = [{ texte: "Jessy : Merci encore pour le ticket !" }];
 const CLE_INTRO = "intro_gendarmerie3_joue";
 // NOUVEAU : Victor ne vient qu'une seule fois dans cette scène
 const CLE_VICTOR = "victor_rue_rencontre_joue";
@@ -134,6 +144,7 @@ export default class rue extends Phaser.Scene {
     const bordure = carteDuNiveau.createLayer("bordure", tileset);
     const batiment = carteDuNiveau.createLayer("batiment", tileset);
     const surbordure = carteDuNiveau.createLayer("surbordure", tileset);
+    const audessus = carteDuNiveau.createLayer("audessus", tileset);
 
     /***************************
      *  OBJETS *
@@ -155,6 +166,15 @@ export default class rue extends Phaser.Scene {
         this.martin.anims.play("martin_respire");
         this.martin.setScale(0.2); 
 
+        this.jessy = this.physics.add.staticSprite(500, 560, "jessy"); // ajuste la position
+if (!this.anims.exists("jessy_respire")) {
+  this.anims.create({ key: "jessy_respire", frames: this.anims.generateFrameNumbers("jessy", { start: 0, end: 3 }), frameRate: 4, repeat: -1 });
+}
+this.jessy.anims.play("jessy_respire");
+this.indiceJessy = this.add.text(this.jessy.x, this.jessy.y - 40, "E", {
+  font: "bold 16px Arial", color: "#ffffff", backgroundColor: "#000000", padding: { x: 7, y: 3 },
+}).setOrigin(0.5).setDepth(50).setVisible(false);
+
 
     /***************************
      *  COLLISIONS *
@@ -167,6 +187,8 @@ export default class rue extends Phaser.Scene {
     bordure.setCollisionByProperty({ estSolide: true });
     batiment.setCollisionByProperty({ estSolide: true });
     surbordure.setCollisionByProperty({ estSolide: true });
+
+    audessus.setDepth(40);
 
     this.physics.add.collider(player, route);
     this.physics.add.collider(player, verdure);
@@ -191,7 +213,7 @@ export default class rue extends Phaser.Scene {
       // Dans l'ancien ordre, "victorCutscene" coupait court avant même
       // d'atteindre ce test, donc E ne faisait jamais avancer le dialogue
       // "Oh... Victor ?" -> la scène semblait bloquée.
-      if (this.monologue) {
+            if (this.monologue) {
         this.avancerMonologue();
         return;
       }
@@ -200,6 +222,11 @@ export default class rue extends Phaser.Scene {
       // pas de monologue affiché), on ignore quand même E pour ne pas
       // déclencher Martin par accident.
       if (this.victorCutscene) return;
+
+            if (Phaser.Math.Distance.Between(player.x, player.y, this.jessy.x, this.jessy.y) < 100) {
+        this.parlerJessy();
+        return;
+      }
 
       const distanceMartin = Phaser.Math.Distance.Between(player.x, player.y, this.martin.x, this.martin.y);
 
@@ -404,6 +431,7 @@ export default class rue extends Phaser.Scene {
     }
 
         this.indiceMartin.setVisible(!!this.martin && Phaser.Math.Distance.Between(player.x, player.y, this.martin.x, this.martin.y) < 80);
+       this.indiceJessy.setVisible(Phaser.Math.Distance.Between(player.x, player.y, this.jessy.x, this.jessy.y) < 80);
     
   }
 
@@ -428,6 +456,31 @@ export default class rue extends Phaser.Scene {
       ajouterTache(this, "voir_videos", "Regarder les vidéos chez moi");
     });
   }
+
+  parlerJessy() {
+  if (this.registry.get("ticket_donne")) return this.lancerMonologue(jessyFin);
+  if (!this.registry.get("quete_ticket_active")) {
+    return this.lancerMonologue(jessyDebut, () => {
+      this.registry.set("quete_ticket_active", true);
+      ajouterTache(this, "chercher_ticket", "Chercher le ticket de Jessy (facultatif)");
+    });
+  }
+  this.lancerMonologue(possedeObjet(this, "ticket") ? jessyInventaire : jessyCherche);
+}
+
+obtenirActionsObjet(cle) {
+  if (cle !== "ticket" || this.registry.get("ticket_donne") || !this.registry.get("quete_ticket_active")) return [];
+  if (Phaser.Math.Distance.Between(player.x, player.y, this.jessy.x, this.jessy.y) > 120) return [];
+  return [{
+    texte: "Donner le ticket",
+    executer: () => {
+      retirerObjet(this, "ticket");
+      this.registry.set("ticket_donne", true);
+      terminerTache(this, "chercher_ticket");
+      this.lancerMonologue(jessyMerci);
+    },
+  }];
+}
 
   lancerMonologue(lignes, onFin) {
     this.monologue = { lignes, index: 1, onFin };

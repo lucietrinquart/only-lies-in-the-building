@@ -200,6 +200,11 @@ this.load.spritesheet("jessica", "./assets/jessica.png", {
     frameHeight: 40,
 });
 
+this.load.spritesheet("jessy", "./assets/jessica.png", {
+    frameWidth: 40,   // 640 / 4
+    frameHeight: 40,
+});
+
 this.load.spritesheet("cunegonde", "./assets/cunegonde.png", {
     frameWidth: 40,   // 640 / 4
     frameHeight: 70,
@@ -240,6 +245,8 @@ this.load.spritesheet("martin", "./assets/sprite_martin.png", {
     this.load.image("letrio", "./assets/lettre.jpg");
     this.load.image("note_adrien", "./assets/lettre.jpg");
         this.load.image("carnet_enigme_gregoire", "./assets/lettre.jpg");
+            this.load.image("ticket", "./assets/cle.png");
+
 
     this.load.image("suspicion_victor", "./assets/suspicion_victor.jpg");
     this.load.image("suspicion_marguerite", "./assets/suspicion_marguerite.jpg");
@@ -267,10 +274,9 @@ this.load.spritesheet("martin", "./assets/sprite_martin.png", {
     this.load.image("livre", "./assets/livre.png");   
     this.load.image("bibliotheque", "./assets/bibliotheque.png"); 
     this.load.image("bibliotheque_entreprise", "./assets/biblio_aura_orange.png"); 
-
-
-
-
+    this.load.image("bibliotheque_victor", "./assets/bibliotheque_victor.png"); 
+    this.load.image("bureau_victor", "./assets/bureau_victor.png"); 
+    this.load.image("bureau_gregoire", "./assets/bureau_gregoire.png"); 
 
   }
 
@@ -296,7 +302,7 @@ this.load.spritesheet("martin", "./assets/sprite_martin.png", {
     //Cas ou la sourris clique sur le bouton play :
     // on lance le niveau 1
     bouton_play.on("pointerup", () => {
-        this.scene.start("instruction");
+        this.scene.start("maison");
         
       });
 
