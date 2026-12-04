@@ -21,8 +21,7 @@ import bd_victor from "./game/scenes/bd_victor.js";
 import bd_jessica from "./game/scenes/bd_jessica.js";
 import bd_marguerite from "./game/scenes/bd_marguerite.js";
 import bd_gregoire from "./game/scenes/bd_gregoire.js";
-
-
+import bd_victor2 from "./game/scenes/bd_victor2.js";
 
 
 
@@ -65,6 +64,7 @@ var config = {
         mon_telephone,
         gendarmerie2,
         bd_victor,
+        bd_victor2,
         bd_jessica,
         bd_marguerite,
         bd_gregoire

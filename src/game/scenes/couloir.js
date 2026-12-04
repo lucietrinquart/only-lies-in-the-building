@@ -82,7 +82,7 @@ export default class couloir extends Phaser.Scene {
 
     // Cunégonde (image "cunegonde" si elle est chargée, sinon img_perso2 en attendant)
     const textureCunegonde = this.textures.exists("cunegonde") ? "cunegonde" : "cunegonde";
-    this.cunegonde = this.physics.add.sprite(300, 300, "cunegonde");
+    this.cunegonde = this.physics.add.sprite(300, 500, "cunegonde");
     if (!this.anims.exists("cunegonde_respire")) {
       this.anims.create({
         key: "cunegonde_respire",
@@ -170,8 +170,8 @@ export default class couloir extends Phaser.Scene {
 
     cursors = this.input.keyboard.createCursorKeys();
 
-    this.physics.world.setBounds(0, 0, 800, 608);
-    this.cameras.main.setBounds(0, 0, 800, 608);
+    this.physics.world.setBounds(0, 0, 1024, 1024);
+    this.cameras.main.setBounds(0, 0, 1024, 1024);
     this.cameras.main.startFollow(player);
 
     // MONOLOGUE D'ARRIVÉE (une seule fois) -> objectif "Parler à Cunégonde"

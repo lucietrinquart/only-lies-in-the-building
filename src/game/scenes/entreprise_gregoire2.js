@@ -61,7 +61,7 @@ export default class entreprise_gregoire2 extends Phaser.Scene {
     const surlemur = carteDuNiveau.createLayer("surlemur", tileset);
     const chaise = carteDuNiveau.createLayer("chaise", tileset);
     const tableune = carteDuNiveau.createLayer("tableune", tileset);
-    const ordinateur_tuile = carteDuNiveau.createLayer("ordinateur_tuile", tileset);
+    const ordinateur_tuile = carteDuNiveau.createLayer("ordinateur", tileset);
     const separateur = carteDuNiveau.createLayer("separateur", tileset);
     const objet = carteDuNiveau.createLayer("objet", tileset);
     const surobjet = carteDuNiveau.createLayer("surobjet", tileset);

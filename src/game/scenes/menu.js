@@ -123,6 +123,12 @@ this.load.image("bulle8", "./assets/bulle_8.png");
 this.load.image("bulle9", "./assets/bulle_9.png");
 this.load.image("bulle10", "./assets/bulle_10.png");
 
+this.load.image("fin_victor1", "./assets/fin_victor1.png");
+this.load.image("fin_victor2", "./assets/fin_victor2.png");
+this.load.image("fin_victor3", "./assets/fin_victor3.png");
+this.load.image("fin_victor4", "./assets/fin_victor4.png");
+this.load.image("fin_victor5", "./assets/fin_victor5.png");
+
 this.load.image("bulle1_victor", "./assets/bulle1_victor.png");
 this.load.image("bulle2_victor", "./assets/bulle2_victor.png");
 this.load.image("bulle3_victor", "./assets/bulle3_victor.png");
@@ -244,8 +250,7 @@ this.load.spritesheet("martin", "./assets/sprite_martin.png", {
     this.load.image("lettre", "./assets/lettre.jpg");
     this.load.image("letrio", "./assets/lettre.jpg");
     this.load.image("note_adrien", "./assets/lettre.jpg");
-        this.load.image("carnet_enigme_gregoire", "./assets/lettre.jpg");
-            this.load.image("ticket", "./assets/cle.png");
+        this.load.image("carnet_enigme_gregoire", "./assets/carnet_enigme_gregoire.png");
 
 
     this.load.image("suspicion_victor", "./assets/suspicion_victor.jpg");
@@ -253,7 +258,7 @@ this.load.spritesheet("martin", "./assets/sprite_martin.png", {
     this.load.image("suspicion_gregoire", "./assets/suspicion_gregoire.jpg");
     this.load.image("suspicion_jessica", "./assets/suspicion_jessica.jpg");
 
-    this.load.image("bracelet", "./assets/bracelet.avif");
+    this.load.image("bracelet", "./assets/bracelet.png");
     this.load.image("martin_heureuse", "./assets/martin_heureuse.png");
 
     this.load.image("bureau", "./assets/bureau.png");

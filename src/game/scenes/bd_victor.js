@@ -19,7 +19,7 @@ export default class bd_victor extends PlancheBD {
       delaiEntreVignettes: 1000,
 
       // Scène lancée quand on clique sur la flèche, une fois toutes les vignettes affichées
-      sceneSuivante: "menu",
+      sceneSuivante: "bd_victor2",
 
       // ============================================================
       //  LES VIGNETTES -- une ligne par vignette, dans l'ordre d'apparition
@@ -30,41 +30,28 @@ export default class bd_victor extends PlancheBD {
       //  son       : (optionnel) clé du bruitage à jouer à l'apparition -> enlève la ligne si pas de son
       vignettes: [
         {
-          cle: "bulle1_victor",
+          cle: "fin_victor1",
           x: 230,
-          y: 100,
-          largeur: 330,
-          hauteur: 150,
+          y: 150,
+          largeur: 320,
+          hauteur: 270,
         },
         {
-          cle: "bulle2_victor",
+          cle: "fin_victor2",
           x: 580,
-          y: 100,
-          largeur: 330,
-          hauteur: 150,
+          y: 150,
+          largeur: 320,
+          hauteur: 270,
           // pas de "son" ici -> aucun bruitage pour cette vignette
         },
         {
-          cle: "bulle3_victor",
+          cle: "fin_victor3",
           x: 230,
-          y: 270,
-          largeur: 330,
-          hauteur: 150,
+          y: 430,
+          largeur: 320,
+          hauteur: 270,
         },
-        {
-          cle: "bulle4_victor",
-          x: 580,
-          y: 270,
-          largeur: 330,
-          hauteur: 150,
-        },
-        {
-          cle: "bulle5_victor",
-          x: 400,
-          y: 470,
-          largeur: 300,
-          hauteur: 200,
-        }
+
       ],
     };
   }

@@ -72,6 +72,14 @@ var monologueBureau = [
   },
 ];
 
+var monologueBureauCle = [
+  {
+    texte: "Violette : J'ai la clé dans mon inventaire... il faut que je l'utilise ici.",
+    moi: "moi_heureuse",
+    perso: false,
+  },
+];
+
 // NOUVEAU : monologue joué si on essaie de passer la porte secrète sans avoir
 // tout fouillé (lettre pas encore prise, tiroir pas ouvert, et/ou note
 // d'Adrien pas encore vue)
@@ -199,7 +207,7 @@ export default class entreprise_gregoire extends Phaser.Scene {
     // NOUVEAU : la porte secrète derrière le bureau de Grégoire -> invisible.
     // Créée AVANT le bureau pour qu'elle soit "en dessous" de lui tant qu'il
     // ne s'est pas déplacé.
-    this.porteSecrete = this.physics.add.staticSprite(530, 900, "img_porte1");
+    this.porteSecrete = this.physics.add.staticSprite(585, 900, "img_porte1");
 
     bureau = this.physics.add.sprite(
       this.tiroirOuvert ? 600 + 120 : 600, // CORRIGÉ : si déjà ouvert, on le recrée directement décalé
@@ -547,8 +555,7 @@ export default class entreprise_gregoire extends Phaser.Scene {
 
         // Le bureau de Grégoire (tant que le tiroir n'est pas ouvert -> simple monologue)
         if (!this.tiroirOuvert && distBureau < PERIMETRE_OBJETS) {
-          this.lancerMonologue(monologueBureau);
-          return;
+this.lancerMonologue(possedeObjet(this, "cle") ? monologueBureauCle : monologueBureau);          return;
         }
 
         // L'ordinateur -> ouvre la messagerie
